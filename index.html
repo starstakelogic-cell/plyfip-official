@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLYFIP | Coming Soon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --sovereign-gold: #D4AF37; --void-black: #050505; }
+        body { 
+            background-color: var(--void-black); 
+            color: #E0E0E0; 
+            font-family: 'Inter', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .gold-gradient { 
+            background: linear-gradient(135deg, #D4AF37 0%, #F9E27D 50%, #996515 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .glow { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3)); }
+        
+        /* The Drawer Styling */
+        #manifesto-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70vh;
+            background: rgba(10, 10, 10, 0.98);
+            border-top: 2px solid var(--sovereign-gold);
+            transform: translateY(100%);
+            transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #manifesto-drawer.active { transform: translateY(0); }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            z-index: 900;
+        }
+
+        .reveal { animation: reveal 1.5s ease-out forwards; }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="manifesto-overlay" class="overlay" onclick="toggleManifesto()"></div>
+
+    <div class="text-center px-6 reveal">
+        <h1 class="text-7xl font-black gold-gradient italic tracking-tighter glow mb-2">PLYFIP</h1>
+        <p class="text-[#D4AF37] uppercase tracking-[0.5em] font-black text-[10px] mb-12">Pets Life In Pictures</p>
+        
+        <div class="space-y-4 max-w-lg mx-auto">
+            <h2 class="text-2xl font-light text-white tracking-tight italic">The Pet Creator Empire is Arriving.</h2>
+            <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto my-8"></div>
+            <p class="text-gray-500 text-xs uppercase tracking-widest leading-loose">
+                Authenticity over Static.<br>
+                Community over Algorithms.<br>
+                <span class="text-white">100% Verified Pet Life.</span>
+            </p>
+            
+            <button onclick="toggleManifesto()" class="mt-8 px-6 py-2 border border-[#D4AF37] text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#D4AF37] hover:text-black transition-all duration-300">
+                View The Protocol
+            </button>
+        </div>
+
+        <div class="mt-20">
+            <p class="text-[9px] text-gray-700 uppercase font-black tracking-[0.3em]">Launching Global 2026</p>
+            <p class="text-[8px] text-gray-800 uppercase font-bold mt-4 tracking-widest">Architected by Sovereign Synthesis</p>
+        </div>
+    </div>
+
+    <div id="manifesto-drawer">
+        <div class="w-12 h-1 bg-zinc-800 rounded-full mb-8"></div>
+        <h3 class="text-xl font-black gold-gradient italic uppercase mb-10 tracking-widest">The Sovereign Protocol</h3>
+        
+        <div class="space-y-8 text-left w-full max-w-md">
+            <div>
+                <p class="text-[10px] text-[#D4AF37] font-black uppercase">01 | The Vow of Truth</p>
+                <p class="text-xs text-gray-400 mt-1">A 100% Truth-Filtered ecosystem. We scan for digital static to ensure only real, human-captured pet life exists here.</p>
+            </div>
+            <div>
+                <p class="text-[10px] text-[#D4AF37] font-black uppercase">02 | The 70/30 Valve</p>
+                <p class="text-xs text-gray-400 mt-1">The Empire serves the creators. 30% of all platform revenue is redirected to our Monthly Pet Creator Grant Pot.</p>
+            </div>
+            <div>
+                <p class="text-[10px] text-[#D4AF37] font-black uppercase">03 | The Bionic Fund (2.5%)</p>
+                <p class="text-xs text-gray-400 mt-1">A dedicated percentage of every boost is ring-fenced to fund life-saving surgeries for pets in need.</p>
+            </div>
+            <div>
+                <p class="text-[10px] text-[#D4AF37] font-black uppercase">04 | 6-Week Seasons</p>
+                <p class="text-xs text-gray-400 mt-1">A high-velocity competition cycle. The gavel drops every 6 weeks to crown the global Sovereign Star.</p>
+            </div>
+        </div>
+
+        <button onclick="toggleManifesto()" class="mt-12 text-gray-600 text-[10px] font-black uppercase tracking-widest border-b border-gray-800 pb-1 hover:text-white transition">Close Protocol</button>
+    </div>
+
+    <script>
+        function toggleManifesto() {
+            const drawer = document.getElementById('manifesto-drawer');
+            const overlay = document.getElementById('manifesto-overlay');
+            
+            if (drawer.classList.contains('active')) {
+                drawer.classList.remove('active');
+                overlay.style.display = 'none';
+            } else {
+                drawer.classList.add('active');
+                overlay.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
